@@ -8,12 +8,13 @@ import {
 import { Button, Eyebrow, Heading, StatCircle, YellowLabel } from "@/components/brand";
 import { FadeIn } from "@/components/lp/FadeIn";
 import { JsonLd } from "@/components/site";
+import { FplynForm } from "@/components/f-plyny/FplynForm";
 import { SITE_URL, ORG } from "@/lib/site";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-// Zkrácený odkaz na přihlášku (Google Forms) a stránka se zkušebními podmínkami.
-const FORM_URL = "https://forms.gle/iaWCKQffzuJxAWCE8";
+// Přihláška jde přes webový formulář (registrace → lead → Raynet, holky pak
+// pošlou přihlášku mailem). Žádný přímý odkaz na Google Forms.
 const PODMINKY_URL = `${basePath}/f-plyny/zkusebni-podminky/`;
 const PRICE = "23 500 Kč bez DPH";
 
@@ -164,7 +165,7 @@ export default function FplynyPage() {
           </p>
 
           <div className="lp-hero__cta">
-            <Button variant="cta" size="lg" icon={<ArrowRight />} href={FORM_URL} target="_blank" rel="noopener noreferrer">
+            <Button variant="cta" size="lg" icon={<ArrowRight />} href="#poptavka">
               Přihlásit se na kurz
             </Button>
             <Button variant="outline" size="lg" className="chl-btn-ondark" href="#prubeh">
@@ -249,7 +250,7 @@ export default function FplynyPage() {
                 ))}
               </ul>
               <div style={{ marginTop: 22 }}>
-                <Button variant="cta" size="lg" icon={<ArrowRight />} href={FORM_URL} target="_blank" rel="noopener noreferrer">
+                <Button variant="cta" size="lg" icon={<ArrowRight />} href="#poptavka">
                   Přihlásit se na kurz
                 </Button>
               </div>
@@ -388,9 +389,7 @@ export default function FplynyPage() {
                 <Button
                   variant={t.featured ? "cta" : "outline"}
                   icon={<ArrowRight />}
-                  href={FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#poptavka"
                 >
                   Chci tento termín
                 </Button>
@@ -436,7 +435,7 @@ export default function FplynyPage() {
                 </ul>
               </div>
               <div className="chl-pricecard__foot">
-                <Button variant="cta" size="lg" icon={<ArrowRight />} href={FORM_URL} target="_blank" rel="noopener noreferrer">
+                <Button variant="cta" size="lg" icon={<ArrowRight />} href="#poptavka">
                   Přihlásit se na kurz
                 </Button>
                 <small>Kapacita je 10 lidí na běh. Přihláška je nezávazná, ozveme se vám s detaily.</small>
@@ -466,6 +465,9 @@ export default function FplynyPage() {
         </div>
       </section>
 
+      {/* REGISTRACE (lead → Raynet) */}
+      <FplynForm />
+
       {/* ZÁVĚREČNÉ CTA */}
       <section className="vlt-section vlt-section--dark">
         <div className="lp-wrap">
@@ -475,7 +477,7 @@ export default function FplynyPage() {
               Pět dní prakticky, na reálných zařízeních, zakončených zkouškou.{" "}
               <strong>Prakticky. Lidsky. Bez zbytečné omáčky.</strong>
             </p>
-            <Button variant="cta" size="lg" icon={<ArrowRight />} href={FORM_URL} target="_blank" rel="noopener noreferrer">
+            <Button variant="cta" size="lg" icon={<ArrowRight />} href="#poptavka">
               Přihlásit se na kurz
             </Button>
           </div>
