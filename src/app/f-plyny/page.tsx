@@ -88,8 +88,7 @@ const GALLERY = [
 const FP_DATES: readonly {
   d: string; m: string; title: string; range: string; featured: boolean;
 }[] = [
-  { d: "7", m: "PRO", title: "Prosincový běh", range: "7. – 11. 12. 2026", featured: true },
-  { d: "18", m: "LED", title: "Lednový běh 2027", range: "18. – 22. 1. 2027", featured: false },
+  { d: "18", m: "LED", title: "Lednový běh 2027", range: "18. – 22. 1. 2027", featured: true },
   { d: "15", m: "ÚNO", title: "Únorový běh 2027", range: "15. – 19. 2. 2027", featured: false },
   { d: "15", m: "BŘE", title: "Březnový běh 2027", range: "15. – 19. 3. 2027", featured: false },
 ];
