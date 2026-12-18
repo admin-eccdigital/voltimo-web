@@ -79,7 +79,7 @@ const FAQ = [
   { q: "Co když zkoušku neudělám napoprvé?", a: "Můžete ji opakovat. Naše příprava ale stojí přesně na tom, abyste prošli napoprvé." },
   { q: "Kde to probíhá?", a: "V Přešticích, v naší učebně a praktických dílnách. Prezenčně. Na řemeslo si musíte sáhnout." },
   { q: "Co potřebuji s sebou?", a: "Platný občanský průkaz a lékařské potvrzení o zdravotní způsobilosti (formulář pošleme po přihlášce). Pracovní oblečení a obuv." },
-  { q: "A co F-plyny?", a: "Pro samostatnou práci s chladivy potřebujete kromě profesní kvalifikace i certifikát na F-plyny. Autorizaci na F-plyny teprve dokončujeme, čekáme na vydání povolení. Kdo u nás absolvuje kurz chlazení teď, dostane F-plyny se slevou." },
+  { q: "A co F-plyny?", a: "Pro samostatnou práci s chladivy potřebujete kromě profesní kvalifikace i certifikát na F-plyny. Děláme ho u nás taky — jako samostatný pětidenní kurz se zkouškou F-plyny A1, přímo u certifikačního subjektu. Můžete ho absolvovat hned po kurzu chlazení." },
 ] as const;
 
 const CHL_DATES: readonly {
