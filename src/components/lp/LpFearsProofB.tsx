@@ -46,7 +46,16 @@ const FEARS: Fear[] = [
   },
 ];
 
-const VIDEOS = [
+type Vid = {
+  heading: string;
+  quote: string;
+  video: string;
+  poster: string;
+  len: string;
+  portrait?: boolean;
+};
+
+const VIDEOS: Vid[] = [
   {
     heading: "Změna oboru, i kvůli AI",
     quote:
@@ -65,14 +74,24 @@ const VIDEOS = [
   },
 ];
 
-function VideoCard({ v }: { v: (typeof VIDEOS)[number] }) {
+const ELEKTRO_PORTRAIT: Vid = {
+  heading: "Praxi mám, chtěl jsem to umět odborně",
+  quote:
+    "Mám dva a půl roku praxe, ale vyučený nejsem. Chtěl jsem to znát odborně, jak se to přesně dělá. Přístup byl lidský a otevřený, lektor i zkoušející vynikající. Doporučuju.",
+  video: "/videos/videorecenze-3.mp4",
+  poster: "/videos/videorecenze-3.jpg",
+  len: "0:55",
+  portrait: true,
+};
+
+function VideoCard({ v }: { v: Vid }) {
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="lp-video">
+    <div className={`lp-video${v.portrait ? " lp-video--portrait" : ""}`}>
       <div
-        className={`lp-video__thumb${playing ? " is-playing" : ""}`}
+        className={`lp-video__thumb${v.portrait ? " lp-video__thumb--portrait" : ""}${playing ? " is-playing" : ""}`}
         onClick={() => !playing && setPlaying(true)}
       >
         {playing ? (
@@ -162,6 +181,10 @@ export function LpFearsProofB() {
             {VIDEOS.map((v, i) => (
               <VideoCard v={v} key={i} />
             ))}
+          </div>
+
+          <div className="lp-videos lp-videos--single" style={{ marginTop: "24px" }}>
+            <VideoCard v={ELEKTRO_PORTRAIT} />
           </div>
         </div>
       </div>

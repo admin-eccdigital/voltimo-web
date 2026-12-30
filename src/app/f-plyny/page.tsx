@@ -9,6 +9,7 @@ import { Button, Eyebrow, Heading, StatCircle, YellowLabel } from "@/components/
 import { FadeIn } from "@/components/lp/FadeIn";
 import { JsonLd } from "@/components/site";
 import { FplynForm } from "@/components/f-plyny/FplynForm";
+import { FplynVideoProof } from "@/components/f-plyny/FplynVideoProof";
 import { SITE_URL, ORG } from "@/lib/site";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -461,6 +462,21 @@ export default function FplynyPage() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* REFERENCE */}
+      <section className="vlt-section vlt-section--subtle" id="reference">
+        <div className="lp-wrap">
+          <FadeIn>
+            <div className="lp-head lp-head--center">
+              <Eyebrow>Reference</Eyebrow>
+              <Heading level={2}>Co o kurzu říkají naši absolventi.</Heading>
+            </div>
+          </FadeIn>
+          <FadeIn>
+            <FplynVideoProof />
+          </FadeIn>
         </div>
       </section>
 
